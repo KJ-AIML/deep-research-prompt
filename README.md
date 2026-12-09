@@ -141,7 +141,7 @@ npx skills add KJ-AIML/deep-research-prompt -g
 
 ### Claude.ai (Web)
 
-1. Download [`skill/deep-research-prompt.skill`](./skill/deep-research-prompt.skill)
+1. Download [`deep-research-prompt.skill`](./deep-research-prompt.skill)
 2. In Claude, go to **Settings → Skills → Install from file**
 
 ### List / Remove / Update

@@ -22,11 +22,8 @@ There is **no compiled code, no package manager, and no CI/CD build**. The deliv
 ```
 .
 ├── README.md                         # Human-facing project overview (marketing / install guide)
-├── SKILL.md                          # Root copy of the skill definition (for visibility)
-├── deep-research-prompt.skill        # Root copy of the packaged skill (ZIP archive)
-├── skill/
-│   ├── SKILL.md                      # Canonical skill definition (identical to root copy)
-│   └── deep-research-prompt.skill    # Canonical packaged skill (identical to root copy)
+├── SKILL.md                          # The skill definition (single source of truth)
+├── deep-research-prompt.skill        # The packaged skill (ZIP archive) for Claude.ai upload
 ├── examples/
 │   ├── fork-coding-agent.md          # Example: forking a coding agent into a private tool
 │   └── pi-sdk-integration.md         # Example: integrating a headless SDK
@@ -38,9 +35,9 @@ There is **no compiled code, no package manager, and no CI/CD build**. The deliv
 └── .gitignore                        # Ignores .DS_Store, *.log, node_modules/, .env
 ```
 
-### Important duplication rule
+### Single copy
 
-Every distributable artifact is maintained in **two identical copies**: one at the repository root (for GitHub browsing and raw-file URLs) and one inside `skill/` (the canonical package directory). When you edit `SKILL.md` or the `.skill` archive, you **must keep both copies in sync**.
+`SKILL.md` and `deep-research-prompt.skill` live only at the repository root. (Until December 2026 a duplicate `skill/` folder held identical copies; it was removed so the two could not drift.)
 
 ---
 
@@ -65,15 +62,9 @@ Every distributable artifact is maintained in **two identical copies**: one at t
 
 ### Manual release steps (when `SKILL.md` changes)
 
-1. Edit `skill/SKILL.md`.
-2. Copy the updated `skill/SKILL.md` to the repository root (`SKILL.md`).
-3. If the `.skill` archive needs updating, re-package it via Claude's skill-export flow (or copy the ZIP into both root and `skill/`).
-4. Verify byte-for-byte identity:
-   ```bash
-   diff SKILL.md skill/SKILL.md
-   diff deep-research-prompt.skill skill/deep-research-prompt.skill
-   ```
-5. Commit with a clear message (e.g., `feat: add domain-specific grill dimension for security`).
+1. Edit `SKILL.md`.
+2. If the `.skill` archive needs updating, re-package it via Claude's skill-export flow and replace `deep-research-prompt.skill`.
+3. Commit with a clear message (e.g., `feat: add domain-specific grill dimension for security`).
 
 ---
 
@@ -132,18 +123,18 @@ If you run the skill on a real topic and want to contribute the output:
 Users install the skill in one of two ways:
 
 1. **Download `.skill` file:**
-   - Download `skill/deep-research-prompt.skill`.
+   - Download `deep-research-prompt.skill`.
    - In Claude, go to **Settings → Skills → Install from file**.
 
 2. **Copy `SKILL.md` manually:**
    ```bash
    # Claude Code
    mkdir -p ~/.claude/skills/deep-research-prompt
-   cp skill/SKILL.md ~/.claude/skills/deep-research-prompt/SKILL.md
+   cp SKILL.md ~/.claude/skills/deep-research-prompt/SKILL.md
 
    # Pi coding agent
    mkdir -p ~/.pi/agent/skills/deep-research-prompt
-   cp skill/SKILL.md ~/.pi/agent/skills/deep-research-prompt/SKILL.md
+   cp SKILL.md ~/.pi/agent/skills/deep-research-prompt/SKILL.md
    ```
 
 There is no hosted service, no container image, and no package registry publication step.
@@ -162,10 +153,9 @@ There is no hosted service, no container image, and no package registry publicat
 
 1. Fork the repo.
 2. Create a branch: `git checkout -b feat/your-contribution`.
-3. Make changes (most commonly to `skill/SKILL.md` or `examples/`).
-4. Sync the root duplicates if you touched `skill/SKILL.md` or `skill/deep-research-prompt.skill`.
-5. Test the skill manually with Claude (see Testing Strategy above).
-6. Open a PR with a clear description.
+3. Make changes (most commonly to `SKILL.md` or `examples/`).
+4. Test the skill manually with Claude (see Testing Strategy above).
+5. Open a PR with a clear description.
 
 For full details, see `CONTRIBUTING.md`.
 
@@ -184,7 +174,7 @@ For full details, see `CONTRIBUTING.md`.
 
 ## Quick Reference for Agents
 
-- **If asked to add a feature:** You probably need to edit `skill/SKILL.md` (and sync the root copy). Features here are new grill dimensions, output sections, or behavior rules.
+- **If asked to add a feature:** You probably need to edit `SKILL.md`. Features here are new grill dimensions, output sections, or behavior rules.
 - **If asked to fix a bug:** Review the "Behavior Summary" and "Quality Checklist" in `SKILL.md`; the fix is usually a wording change or a new rule, not a code change.
 - **If asked to add an example:** Create a new file in `examples/` following the existing template.
 - **If asked to build/test:** Remind the user there is no build system; manual testing with Claude is required.
